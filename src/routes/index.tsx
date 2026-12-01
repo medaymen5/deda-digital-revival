@@ -2,10 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { HeroSlideshow } from "@/components/site/HeroSlideshow";
 import { JournalCard } from "@/components/site/JournalCard";
-import { ProductCard } from "@/components/site/ProductCard";
 import { Button } from "@/components/ui/button";
-import { journal } from "@/content/journal";
-import { products } from "@/content/products";
+import { articles } from "@/content/journal";
 import { img } from "@/lib/images";
 
 export const Route = createFileRoute("/")({
@@ -52,8 +50,7 @@ const PILLARS = [
 ];
 
 function Home() {
-  const latest = products.slice(0, 4);
-  const posts = journal.slice(0, 3);
+  const posts = articles.slice(0, 3);
 
   return (
     <>
@@ -96,25 +93,20 @@ function Home() {
         </div>
       </section>
 
-      {/* Latest items */}
-      <section className="mx-auto max-w-[1600px] px-5 md:px-10">
-        <div className="flex items-end justify-between gap-6 border-t border-border pt-10">
-          <div>
-            <p className="eyebrow text-muted-foreground">The collection</p>
-            <h2 className="display mt-4 text-4xl md:text-6xl">Latest items</h2>
-          </div>
-          <Link to="/shop" className="eyebrow link-underline hidden md:inline-block">
-            View all products
-          </Link>
+      {/* Bridal couture */}
+      <section className="mx-auto grid max-w-[1600px] items-center gap-12 px-5 md:grid-cols-2 md:gap-20 md:px-10">
+        <div className="img-zoom bg-secondary">
+          <img src={img("hero-3")} alt="DEDA couture gown" loading="lazy" className="aspect-[4/5] w-full object-cover" />
         </div>
-        <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-14 md:grid-cols-4 md:gap-x-6">
-          {latest.map((p) => (
-            <ProductCard key={p.slug} product={p} />
-          ))}
-        </div>
-        <div className="mt-14 flex justify-center md:hidden">
-          <Button variant="line" size="lg" asChild>
-            <Link to="/shop">View all products</Link>
+        <div>
+          <p className="eyebrow text-muted-foreground">By private appointment</p>
+          <h2 className="display mt-4 text-4xl md:text-6xl">Bridal Couture</h2>
+          <p className="prose-deda mt-8 max-w-md">
+            A one-of-a-kind piece for your most meaningful day, imagined with you and handmade in our Tunisian
+            atelier. Tell us about your occasion to reserve a private couture appointment.
+          </p>
+          <Button variant="ink" size="lg" className="mt-10" asChild>
+            <Link to="/bridal">Reserve an appointment</Link>
           </Button>
         </div>
       </section>
@@ -163,15 +155,15 @@ function Home() {
         </div>
       </section>
 
-      {/* Heritage journal */}
+      {/* Journal */}
       <section className="bg-secondary py-28 md:py-36">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
           <div className="flex items-end justify-between gap-6">
             <div>
-              <p className="eyebrow text-muted-foreground">The journal</p>
-              <h2 className="display mt-4 text-4xl md:text-6xl">Heritage</h2>
+              <p className="eyebrow text-muted-foreground">Latest articles</p>
+              <h2 className="display mt-4 text-4xl md:text-6xl">Journal</h2>
             </div>
-            <Link to="/heritage" className="eyebrow link-underline">
+            <Link to="/journal" className="eyebrow link-underline">
               Explore the journal
             </Link>
           </div>
@@ -180,6 +172,22 @@ function Home() {
               <JournalCard key={post.slug} post={post} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Heritage */}
+      <section className="mx-auto max-w-[1600px] px-5 pt-28 md:px-10 md:pt-36">
+        <div className="flex flex-col gap-8 border-t border-border pt-10 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow text-muted-foreground">Book review & film</p>
+            <h2 className="display mt-4 text-4xl md:text-6xl">Heritage</h2>
+            <p className="mt-6 max-w-xl text-muted-foreground">
+              The references and stories of Tunisian women's dress that inspire every DEDA piece.
+            </p>
+          </div>
+          <Button variant="line" size="lg" asChild>
+            <Link to="/heritage">Discover Heritage</Link>
+          </Button>
         </div>
       </section>
     </>

@@ -1,40 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 
 import { JournalCard } from "@/components/site/JournalCard";
 import { PageIntro } from "@/components/site/PageIntro";
-import { journal, type JournalCategory } from "@/content/journal";
-import { cn } from "@/lib/utils";
+import { heritagePosts } from "@/content/journal";
+import { SITE } from "@/content/site";
 
 export const Route = createFileRoute("/heritage")({
   head: () => ({
     meta: [
-      { title: "Heritage Journal — Maison DEDA" },
-      {
-        name: "description",
-        content:
-          "The DEDA journal: Tunisian heritage, traditional women's costumes, artisan portraits and the ethics behind every handmade piece.",
-      },
-      { property: "og:title", content: "Heritage Journal — Maison DEDA" },
-      {
-        property: "og:description",
-        content: "Stories of Tunisian heritage, craft and the artisans behind Maison DEDA.",
-      },
+      { title: "Heritage — Book Review & Film — Maison DEDA" },
+      { name: "description", content: "Tunisian heritage at Maison DEDA: our review of Les Costumes Traditionnels Féminins de Tunisie and the DEDA heritage film." },
+      { property: "og:title", content: "Heritage — Maison DEDA" },
+      { property: "og:description", content: "A book review and film celebrating Tunisian women's traditional dress." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Heritage,
 });
 
-const FILTERS: ("All" | JournalCategory)[] = ["All", "Heritage", "Artisans", "Ethics"];
+// Paste the film's YouTube embed URL here (e.g. https://www.youtube.com/embed/ID).
+const VIDEO_URL = "";
 
 function Heritage() {
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
-  const list = filter === "All" ? journal : journal.filter((p) => p.category === filter);
-  const [featured, ...rest] = list;
-
   return (
     <>
-      <PageIntro eyebrow="The journal" title="Heritage">
+      <PageIntro eyebrow="Book review & film" title="Heritage">
         <p>
           Our mission is to introduce the richness of Tunisian cultural heritage to the world, building bridges,
           initiating dialogue, and celebrating a culture whose depth and craftsmanship remain largely undiscovered.
@@ -42,34 +33,34 @@ function Heritage() {
       </PageIntro>
 
       <section className="mx-auto max-w-[1600px] px-5 md:px-10">
-        <div className="flex gap-8 border-y border-border py-5" role="group" aria-label="Filter articles">
-          {FILTERS.map((f) => (
-            <button
-              key={f}
-              onClick={() => setFilter(f)}
-              aria-pressed={filter === f}
-              className={cn(
-                "eyebrow cursor-pointer transition-opacity",
-                filter === f ? "opacity-100" : "opacity-45 hover:opacity-80",
-              )}
-            >
-              {f}
-            </button>
+        <p className="eyebrow border-t border-border pt-6 text-muted-foreground">Book review</p>
+        <div className="mt-10 space-y-16">
+          {heritagePosts.map((post) => (
+            <JournalCard key={post.slug} post={post} />
           ))}
         </div>
+      </section>
 
-        {featured && (
-          <div className="mt-16">
-            <JournalCard post={featured} />
-          </div>
-        )}
-        {rest.length > 0 && (
-          <div className="mt-24 grid gap-16 md:grid-cols-2 md:gap-10 lg:grid-cols-3">
-            {rest.map((post) => (
-              <JournalCard key={post.slug} post={post} tall />
-            ))}
-          </div>
-        )}
+      <section className="mx-auto max-w-[1600px] px-5 pt-28 md:px-10">
+        <p className="eyebrow border-t border-border pt-6 text-muted-foreground">Film</p>
+        <div className="mt-10 aspect-video w-full bg-ink text-paper">
+          {VIDEO_URL ? (
+            <iframe
+              src={VIDEO_URL}
+              title="Maison DEDA heritage film"
+              className="h-full w-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
+              <p className="display text-3xl md:text-5xl">The heritage film</p>
+              <a href={SITE.instagram} target="_blank" rel="noreferrer" className="eyebrow link-underline text-paper/80">
+                Watch on Instagram {SITE.instagramHandle}
+              </a>
+            </div>
+          )}
+        </div>
       </section>
     </>
   );

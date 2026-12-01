@@ -1,81 +1,50 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useState, type FormEvent } from "react";
 
 import { PageIntro } from "@/components/site/PageIntro";
-import { ProductCard } from "@/components/site/ProductCard";
-import { products } from "@/content/products";
-import { unitPrice } from "@/lib/pricing";
-import { useStore } from "@/lib/store";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { img } from "@/lib/images";
+import { sendToDeda } from "@/lib/send-to-deda";
 
 export const Route = createFileRoute("/shop")({
   head: () => ({
     meta: [
-      { title: "Shop — Maison DEDA" },
-      {
-        name: "description",
-        content:
-          "Shop DEDA's handmade pieces: linen blazers, silk tops, satin vests and dresses with Tunisian hand embroidery. Ships from Kelibia, Tunisia.",
-      },
-      { property: "og:title", content: "Shop the collection — Maison DEDA" },
-      {
-        property: "og:description",
-        content: "Handmade couture in linen, silk and cotton satin, finished by Tunisian artisans.",
-      },
+      { title: "SS27 Collection Wait List — Maison DEDA" },
+      { name: "description", content: "Maison DEDA's SS27 collection is coming soon. Join the wait list to be the first to discover it." },
+      { property: "og:title", content: "SS27 Wait List — Maison DEDA" },
+      { property: "og:description", content: "Be the first to discover Maison DEDA's SS27 collection." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Shop,
 });
 
-const SORTS = [
-  { id: "new", label: "Newest" },
-  { id: "asc", label: "Price ↑" },
-  { id: "desc", label: "Price ↓" },
-] as const;
-
 function Shop() {
-  const { currency } = useStore();
-  const [sort, setSort] = useState<(typeof SORTS)[number]["id"]>("new");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
 
-  const list = useMemo(() => {
-    if (sort === "new") return products;
-    const sorted = [...products].sort((a, b) => unitPrice(a, currency) - unitPrice(b, currency));
-    return sort === "asc" ? sorted : sorted.reverse();
-  }, [sort, currency]);
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    void sendToDeda(`Hello DEDA, please add me to the SS27 wait list.\nName: ${name}\nEmail: ${email}`, "Wait list request copied");
+  };
 
   return (
     <>
-      <PageIntro eyebrow="The collection" title="Shop">
-        <p>
-          Each piece is handmade in our Tunisian atelier, in limited quantities, from linen, silk and cotton satin.
-        </p>
+      <PageIntro eyebrow="Coming soon" title="SS27 Collection">
+        <p>Our new collection is being handmade in our Tunisian atelier. Join the wait list to be the first to discover it.</p>
       </PageIntro>
-
-      <section className="mx-auto max-w-[1600px] px-5 md:px-10">
-        <div className="flex items-center justify-between border-y border-border py-5">
-          <p className="eyebrow text-muted-foreground">{products.length} pieces</p>
-          <div className="flex gap-6" role="group" aria-label="Sort products">
-            {SORTS.map((s) => (
-              <button
-                key={s.id}
-                onClick={() => setSort(s.id)}
-                aria-pressed={sort === s.id}
-                className={cn(
-                  "eyebrow cursor-pointer transition-opacity",
-                  sort === s.id ? "opacity-100" : "opacity-45 hover:opacity-80",
-                )}
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
+      <section className="mx-auto grid max-w-[1600px] items-center gap-16 px-5 md:grid-cols-2 md:px-10">
+        <div className="img-zoom bg-secondary">
+          <img src={img("home-editorial")} alt="Maison DEDA collection" className="aspect-[4/5] w-full object-cover" />
         </div>
-
-        <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-16 md:grid-cols-3 md:gap-x-6 lg:gap-y-24">
-          {list.map((p, i) => (
-            <ProductCard key={p.slug} product={p} priority={i < 3} />
-          ))}
-        </div>
+        <form onSubmit={submit} className="flex flex-col gap-5">
+          <p className="eyebrow text-muted-foreground">Subscribe to the wait list</p>
+          <Input required placeholder="Your name" aria-label="Your name" value={name} onChange={(e) => setName(e.target.value)} className="h-12 rounded-none" />
+          <Input required type="email" placeholder="Your email" aria-label="Your email" value={email} onChange={(e) => setEmail(e.target.value)} className="h-12 rounded-none" />
+          <Button type="submit" variant="ink" size="xl">Join the SS27 wait list</Button>
+        </form>
       </section>
     </>
   );

@@ -1,11 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, ShoppingBag } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { NAV, SITE } from "@/content/site";
-import { CURRENCIES } from "@/lib/pricing";
-import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -13,7 +11,6 @@ export function SiteHeader() {
   const overHero = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { count, setBagOpen, currency, setCurrency } = useStore();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -66,21 +63,6 @@ export function SiteHeader() {
               </div>
             </SheetContent>
           </Sheet>
-          <div className="hidden items-center gap-3 lg:flex" role="group" aria-label="Currency">
-            {CURRENCIES.map((c) => (
-              <button
-                key={c}
-                onClick={() => setCurrency(c)}
-                className={cn(
-                  "eyebrow cursor-pointer transition-opacity",
-                  currency === c ? "opacity-100" : "opacity-45 hover:opacity-80",
-                )}
-                aria-pressed={currency === c}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
         </div>
 
         <Link to="/" aria-label="DEDA — home" className="logo-mark text-[1.9rem] leading-none md:text-[2.6rem]">
@@ -88,19 +70,9 @@ export function SiteHeader() {
         </Link>
 
         <div className="flex items-center justify-end gap-1">
-          <button
-            onClick={() => setBagOpen(true)}
-            className="relative flex cursor-pointer items-center gap-2 p-2"
-            aria-label={`Open bag, ${count} item${count === 1 ? "" : "s"}`}
-          >
-            <span className="eyebrow hidden md:inline">Bag</span>
-            <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.25} />
-            {count > 0 && (
-              <span className="absolute -right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-current px-1 text-[0.6rem]">
-                <span className={transparent ? "text-ink" : "text-paper"}>{count}</span>
-              </span>
-            )}
-          </button>
+          <Link to="/bridal" className="eyebrow link-underline hidden md:inline">
+            Book a fitting
+          </Link>
         </div>
       </div>
 

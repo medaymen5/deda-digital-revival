@@ -12,11 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as ArtisansRouteImport } from './routes/artisans'
+import { Route as BridalRouteImport } from './routes/bridal'
 import { Route as EthicsRouteImport } from './routes/ethics'
 import { Route as HeritageRouteImport } from './routes/heritage'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as StoryRouteImport } from './routes/story'
+import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 
@@ -33,6 +35,11 @@ const AboutUsRoute = AboutUsRouteImport.update({
 const ArtisansRoute = ArtisansRouteImport.update({
   id: '/artisans',
   path: '/artisans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BridalRoute = BridalRouteImport.update({
+  id: '/bridal',
+  path: '/bridal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EthicsRoute = EthicsRouteImport.update({
@@ -60,6 +67,11 @@ const StoryRoute = StoryRouteImport.update({
   path: '/story',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JournalIndexRoute = JournalIndexRouteImport.update({
+  id: '/journal/',
+  path: '/journal/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JournalSlugRoute = JournalSlugRouteImport.update({
   id: '/journal/$slug',
   path: '/journal/$slug',
@@ -75,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/artisans': typeof ArtisansRoute
+  '/bridal': typeof BridalRoute
   '/ethics': typeof EthicsRoute
   '/heritage': typeof HeritageRoute
   '/process': typeof ProcessRoute
@@ -82,11 +95,13 @@ export interface FileRoutesByFullPath {
   '/story': typeof StoryRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/journal/': typeof JournalIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/artisans': typeof ArtisansRoute
+  '/bridal': typeof BridalRoute
   '/ethics': typeof EthicsRoute
   '/heritage': typeof HeritageRoute
   '/process': typeof ProcessRoute
@@ -94,12 +109,14 @@ export interface FileRoutesByTo {
   '/story': typeof StoryRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/journal': typeof JournalIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/artisans': typeof ArtisansRoute
+  '/bridal': typeof BridalRoute
   '/ethics': typeof EthicsRoute
   '/heritage': typeof HeritageRoute
   '/process': typeof ProcessRoute
@@ -107,6 +124,7 @@ export interface FileRoutesById {
   '/story': typeof StoryRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/journal/': typeof JournalIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -114,6 +132,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/artisans'
+    | '/bridal'
     | '/ethics'
     | '/heritage'
     | '/process'
@@ -121,11 +140,13 @@ export interface FileRouteTypes {
     | '/story'
     | '/journal/$slug'
     | '/product/$slug'
+    | '/journal/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about-us'
     | '/artisans'
+    | '/bridal'
     | '/ethics'
     | '/heritage'
     | '/process'
@@ -133,11 +154,13 @@ export interface FileRouteTypes {
     | '/story'
     | '/journal/$slug'
     | '/product/$slug'
+    | '/journal'
   id:
     | '__root__'
     | '/'
     | '/about-us'
     | '/artisans'
+    | '/bridal'
     | '/ethics'
     | '/heritage'
     | '/process'
@@ -145,12 +168,14 @@ export interface FileRouteTypes {
     | '/story'
     | '/journal/$slug'
     | '/product/$slug'
+    | '/journal/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
   ArtisansRoute: typeof ArtisansRoute
+  BridalRoute: typeof BridalRoute
   EthicsRoute: typeof EthicsRoute
   HeritageRoute: typeof HeritageRoute
   ProcessRoute: typeof ProcessRoute
@@ -158,6 +183,7 @@ export interface RootRouteChildren {
   StoryRoute: typeof StoryRoute
   JournalSlugRoute: typeof JournalSlugRoute
   ProductSlugRoute: typeof ProductSlugRoute
+  JournalIndexRoute: typeof JournalIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -181,6 +207,13 @@ declare module '@tanstack/react-router' {
       path: '/artisans'
       fullPath: '/artisans'
       preLoaderRoute: typeof ArtisansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bridal': {
+      id: '/bridal'
+      path: '/bridal'
+      fullPath: '/bridal'
+      preLoaderRoute: typeof BridalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ethics': {
@@ -218,6 +251,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journal/': {
+      id: '/journal/'
+      path: '/journal'
+      fullPath: '/journal/'
+      preLoaderRoute: typeof JournalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journal/$slug': {
       id: '/journal/$slug'
       path: '/journal/$slug'
@@ -239,6 +279,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
   ArtisansRoute: ArtisansRoute,
+  BridalRoute: BridalRoute,
   EthicsRoute: EthicsRoute,
   HeritageRoute: HeritageRoute,
   ProcessRoute: ProcessRoute,
@@ -246,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   StoryRoute: StoryRoute,
   JournalSlugRoute: JournalSlugRoute,
   ProductSlugRoute: ProductSlugRoute,
+  JournalIndexRoute: JournalIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
