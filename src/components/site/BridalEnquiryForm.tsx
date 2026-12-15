@@ -1,19 +1,18 @@
 import { useId, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { SITE } from "@/content/site";
 import {
+  BRIDAL_CONFIRMATION,
   BUDGET_PREFER_TO_DISCUSS,
   bridalSchema,
   DATE_MODES,
   HEARD_FROM,
   LOOKING_FOR,
 } from "@/lib/bridal";
-import { submitBridalEnquiry } from "@/lib/bridal.functions";
+import { openEmail } from "@/lib/mailto";
 import { cn } from "@/lib/utils";
 
 const field = "h-12 rounded-none bg-background";
@@ -37,8 +36,7 @@ export function BridalEnquiryForm() {
   const [lookingFor, setLookingFor] = useState<string[]>([]);
   const [discussBudget, setDiscussBudget] = useState(false);
   const [error, setError] = useState("");
-  const submit = useServerFn(submitBridalEnquiry);
-  const mutation = useMutation({ mutationFn: submit });
+  const [sent, setSent] = useState(false);
 
   function toggle(v: string) {
     setLookingFor((cur) => (cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]));
@@ -67,25 +65,63 @@ export function BridalEnquiryForm() {
       return;
     }
     setError("");
-    mutation.mutate({ data: result.data });
+    const d = result.data;
+    const when =
+      d.dateMode === "date"
+        ? d.weddingDate
+        : d.dateMode === "period"
+          ? d.weddingPeriod
+          : "Not confirmed yet";
+    openEmail("DEDA Bridal Enquiry", [
+      "DEDA Bridal Enquiry",
+      "",
+      `Full name: ${d.fullName}`,
+      `Email: ${d.email}`,
+      d.phone && `Phone / WhatsApp: ${d.phone}`,
+      `Wedding date or period: ${when}`,
+      `Wedding location: ${d.location}`,
+      `Looking for: ${d.lookingFor.join(", ")}`,
+      d.idea &&
+        `
+What I would like DEDA to create:
+${d.idea}
+`,
+      d.budget && `Budget: ${d.budget}`,
+      d.heardFrom && `Heard about DEDA through: ${d.heardFrom}`,
+      "",
+      "I agree that Maison DEDA may use the information in this enquiry to contact me about it.",
+    ]);
+    setSent(true);
   }
 
-  if (mutation.data?.ok) {
+  if (sent) {
     return (
       <div role="status" className="border-y border-border py-12">
         <p className="eyebrow text-muted-foreground">DEDA Bridal Enquiry</p>
-        <p className="display mt-6 text-3xl leading-snug md:text-4xl">{mutation.data.message}</p>
+        <p className="display mt-6 text-3xl leading-snug md:text-4xl">{BRIDAL_CONFIRMATION}</p>
+        <p className="mt-6 text-sm text-muted-foreground">
+          Your email app has opened with your enquiry. Please press Send to deliver it to{" "}
+          {SITE.email}. If nothing opened, email us directly at{" "}
+          <a
+            href={`mailto:${SITE.email}?subject=DEDA%20Bridal%20Enquiry`}
+            className="underline underline-offset-4"
+          >
+            {SITE.email}
+          </a>
+          .
+        </p>
+        <button
+          type="button"
+          onClick={() => setSent(false)}
+          className="eyebrow link-underline mt-6 cursor-pointer"
+        >
+          Edit my enquiry
+        </button>
       </div>
     );
   }
 
-  const failure =
-    error ||
-    (mutation.isError
-      ? `We couldn't send your enquiry. Please try again, or email ${SITE.email}.`
-      : mutation.data?.ok === false
-        ? mutation.data.message
-        : "");
+  const failure = error;
 
   return (
     <form
@@ -270,11 +306,6 @@ export function BridalEnquiryForm() {
         </div>
       </fieldset>
 
-      <div className="sr-only" aria-hidden="true">
-        <label htmlFor={`${id}-website`}>Leave this blank</label>
-        <input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" />
-      </div>
-
       {/* Privacy notice and consent near the submit button (brief 4.3) */}
       <div className="space-y-4 border-t border-border pt-8">
         <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
@@ -305,9 +336,12 @@ export function BridalEnquiryForm() {
         </p>
       )}
 
-      <Button type="submit" variant="ink" size="xl" disabled={mutation.isPending}>
-        {mutation.isPending ? "Sending…" : "Send my bridal enquiry"}
+      <Button type="submit" variant="ink" size="xl">
+        Send my bridal enquiry
       </Button>
+      <p className="text-xs text-muted-foreground">
+        Your enquiry opens in your email app, addressed to {SITE.email}, ready to send.
+      </p>
     </form>
   );
 }

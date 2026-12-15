@@ -1,13 +1,11 @@
 import { useId, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { SITE } from "@/content/site";
 import { contactSchema, ENQUIRY_TYPES, type EnquiryType } from "@/lib/contact";
-import { submitContact } from "@/lib/contact.functions";
+import { openEmail } from "@/lib/mailto";
 
 const field = "h-12 rounded-none bg-background";
 
@@ -20,8 +18,7 @@ export function ContactForm({
 }) {
   const id = useId();
   const [error, setError] = useState("");
-  const submit = useServerFn(submitContact);
-  const mutation = useMutation({ mutationFn: submit });
+  const [sent, setSent] = useState(false);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -41,26 +38,49 @@ export function ContactForm({
       return;
     }
     setError("");
-    mutation.mutate({ data: result.data });
+    const d = result.data;
+    const topic = ENQUIRY_TYPES.find((t) => t.value === d.enquiryType)?.label ?? "Enquiry";
+    openEmail(`${topic} — Maison DEDA website`, [
+      `Subject: ${topic}`,
+      "",
+      `Name: ${d.name}`,
+      `Email: ${d.email}`,
+      d.phone && `Phone / WhatsApp: ${d.phone}`,
+      d.company && `Organisation: ${d.company}`,
+      "",
+      d.message,
+    ]);
+    setSent(true);
   }
 
-  if (mutation.data?.ok) {
+  if (sent) {
     return (
       <div role="status" className="border-y border-border py-10">
         <p className="display text-3xl">Thank you.</p>
-        <p className="prose-deda mt-5">{mutation.data.message}</p>
+        <p className="prose-deda mt-5">
+          Your email app has opened with your message. Please press Send to deliver it to{" "}
+          {SITE.email}.
+        </p>
+        <p className="mt-4 text-sm text-muted-foreground">
+          If nothing opened, write to us directly at{" "}
+          <a href={`mailto:${SITE.email}`} className="underline underline-offset-4">
+            {SITE.email}
+          </a>
+          .
+        </p>
+        <button
+          type="button"
+          onClick={() => setSent(false)}
+          className="eyebrow link-underline mt-6 cursor-pointer"
+        >
+          Edit my message
+        </button>
       </div>
     );
   }
 
   const showCompany = enquiryType !== "general";
-  const failure =
-    error ||
-    (mutation.isError
-      ? `We couldn't send your message. Please try again, or email ${SITE.email}.`
-      : mutation.data?.ok === false
-        ? mutation.data.message
-        : "");
+  const failure = error;
 
   return (
     <form onSubmit={onSubmit} className="space-y-7" aria-label="Contact the Maison" noValidate>
@@ -167,11 +187,6 @@ export function ContactForm({
         />
       </div>
 
-      <div className="sr-only" aria-hidden="true">
-        <label htmlFor={`${id}-website`}>Leave this blank</label>
-        <input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" />
-      </div>
-
       <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
         <input
           className="mt-1 h-4 w-4 shrink-0 accent-ink"
@@ -194,8 +209,8 @@ export function ContactForm({
         </p>
       )}
 
-      <Button type="submit" variant="ink" size="lg" disabled={mutation.isPending}>
-        {mutation.isPending ? "Sending…" : "Send your message"}
+      <Button type="submit" variant="ink" size="lg">
+        Send your message
       </Button>
     </form>
   );
