@@ -3,7 +3,7 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { DraftNote, PreviewBanner } from "@/components/site/DraftNote";
 import { PageIntro } from "@/components/site/PageIntro";
 import { isTbc } from "@/content/catalogue";
-import { getPolicy, SIZE_CHART } from "@/content/policies";
+import { getPolicy, isPolicyReady, SIZE_CHART } from "@/content/policies";
 import { SITE } from "@/content/site";
 import { CATALOGUE_LIVE, isCatalogueVisible, noindexMeta, validatePreviewSearch } from "@/lib/launch";
 import { pageHead } from "@/lib/seo";
@@ -17,6 +17,7 @@ export const Route = createFileRoute("/policies/$policy")({
   loader: ({ params }) => {
     const policy = getPolicy(params.policy);
     if (!policy) throw notFound();
+    if (CATALOGUE_LIVE && !isPolicyReady(policy.slug)) throw redirect({ to: "/collections" });
     return { policy };
   },
   head: ({ loaderData }) => {

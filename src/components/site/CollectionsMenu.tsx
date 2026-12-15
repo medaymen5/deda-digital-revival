@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { filterCategories, getDetails } from "@/content/catalogue";
-import { POLICIES } from "@/content/policies";
+import { isPolicyReady, POLICIES } from "@/content/policies";
 import { products } from "@/content/products";
 import { SITE } from "@/content/site";
-import { useCatalogue } from "@/lib/launch";
+import { CATALOGUE_LIVE, useCatalogue } from "@/lib/launch";
 
 /**
  * COLLECTIONS dropdown (brief, section 2: dropdowns for subcategories, never extra top-level items).
@@ -22,9 +22,9 @@ export function useCollectionsMenu(onNavigate?: () => void) {
       node: (cls: string) => <Link to="/collections" search={{ ...search, category: c }} onClick={onNavigate} className={cls}>{c}</Link>,
     })),
   ];
-  const services = POLICIES.filter((p) => p.slug !== "terms").map((p) => ({
+  const services = POLICIES.filter((p) => p.slug !== "terms" && (!CATALOGUE_LIVE || isPolicyReady(p.slug))).map((p) => ({
     key: p.slug,
     node: (cls: string) => <Link to="/policies/$policy" params={{ policy: p.slug }} search={search} onClick={onNavigate} className={cls}>{p.title}</Link>,
   }));
-  return { shop, services };
+  return { shop, services: services };
 }

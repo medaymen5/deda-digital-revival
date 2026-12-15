@@ -5,7 +5,7 @@ import { useRouterState } from "@tanstack/react-router";
  * false = pre-launch: Collections shows the First Collection introduction, product and policy pages are hidden.
  * true  = May 2027 launch: the catalogue, product pages, bag and policy pages go live for everyone.
  */
-export const CATALOGUE_LIVE = false;
+export const CATALOGUE_LIVE = true; // switched on 15 Dec 2026 at the client's request
 
 /**
  * Private draft preview while CATALOGUE_LIVE is false: add ?preview=sefsari to /collections,

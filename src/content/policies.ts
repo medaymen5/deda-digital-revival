@@ -70,3 +70,11 @@ export const SIZE_CHART: { size: string; bust: string; waist: string; hips: stri
 ];
 
 export const getPolicy = (slug: string) => POLICIES.find((p) => p.slug === slug);
+
+const filled = (v: string) => v.trim() !== "" && v.trim() !== TBC;
+
+/** A policy is ready to publish once DEDA has written at least one section (or, for the size guide, one full size row). */
+export function isPolicyReady(slug: Policy["slug"]): boolean {
+  if (slug === "size-guide") return SIZE_CHART.some((r) => [r.bust, r.waist, r.hips].every(filled));
+  return (getPolicy(slug)?.sections ?? []).some((s) => filled(s.body));
+}

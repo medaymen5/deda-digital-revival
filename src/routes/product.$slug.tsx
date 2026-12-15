@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { getDetails, isTbc, PRICE_NOTE } from "@/content/catalogue";
+import { isPolicyReady } from "@/content/policies";
 import { getProduct, products } from "@/content/products";
 import { SITE } from "@/content/site";
 import { img } from "@/lib/images";
@@ -79,6 +80,7 @@ function ProductPage() {
   const [active, setActive] = useState(0);
   const [showSizeHint, setShowSizeHint] = useState(false);
   const related = products.filter((p) => p.slug !== product.slug && getDetails(p.slug).collection === d.collection).slice(0, 4);
+  const ready = (slug: Parameters<typeof isPolicyReady>[0]) => !CATALOGUE_LIVE || isPolicyReady(slug);
   const enquirySubject = encodeURIComponent(`Enquiry — ${product.name}`);
 
   const onAdd = () => {
@@ -132,7 +134,7 @@ function ProductPage() {
               <div className="mt-10">
                 <div className="flex items-baseline justify-between">
                   <p className="eyebrow">Size</p>
-                  <Link to="/policies/$policy" params={{ policy: "size-guide" }} search={search} className="eyebrow link-underline text-muted-foreground">Size guide</Link>
+                  {ready("size-guide") && <Link to="/policies/$policy" params={{ policy: "size-guide" }} search={search} className="eyebrow link-underline text-muted-foreground">Size guide</Link>}
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
                   {product.sizes.map((s) => (
@@ -176,16 +178,14 @@ function ProductPage() {
                 <Section value="fit" title="Size & fit">
                   <p>Available sizes: {product.sizes.join(", ")}.</p>
                   <Field value={d.fit} label="Fit notes" />
-                  <Link to="/policies/$policy" params={{ policy: "size-guide" }} search={search} className="underline underline-offset-4">View the size guide</Link>
+                  {ready("size-guide") && <Link to="/policies/$policy" params={{ policy: "size-guide" }} search={search} className="underline underline-offset-4">View the size guide</Link>}
                 </Section>
               )}
               <Section value="shipping" title="Shipping, duties & returns">
                 <p>Ships from {SITE.shipsFrom}.</p>
-                <p>
-                  <Link to="/policies/$policy" params={{ policy: "shipping" }} search={search} className="underline underline-offset-4">Shipping & Delivery</Link>
-                  {" · "}
-                  <Link to="/policies/$policy" params={{ policy: "returns" }} search={search} className="underline underline-offset-4">Returns</Link>
-                </p>
+                {ready("shipping") && <p><Link to="/policies/$policy" params={{ policy: "shipping" }} search={search} className="underline underline-offset-4">Shipping & Delivery</Link></p>}
+                {ready("returns") && <p><Link to="/policies/$policy" params={{ policy: "returns" }} search={search} className="underline underline-offset-4">Returns</Link></p>}
+                <p>For delivery to your country, duties and returns, please <a href={`mailto:${SITE.email}?subject=${enquirySubject}`} className="underline underline-offset-4">contact the Maison</a>.</p>
               </Section>
             </Accordion>
           </div>

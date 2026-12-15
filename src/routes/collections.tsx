@@ -17,7 +17,9 @@ export const Route = createFileRoute("/collections")({
   head: ({ match }) => {
     const base = pageHead(
       "Collections — The Sefsari Collection",
-      "Discover The Sefsari Collection, Maison DEDA’s first collection, planned for May 2027. Join the list for the first announcement.",
+      CATALOGUE_LIVE
+        ? "Discover The Sefsari Collection by Maison DEDA: couture pieces handmade in our Tunisian atelier."
+        : "Discover The Sefsari Collection, Maison DEDA’s first collection, planned for May 2027. Join the list for the first announcement.",
       "home-editorial",
     );
     const preview = !CATALOGUE_LIVE && isCatalogueVisible(match.search);
