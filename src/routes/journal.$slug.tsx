@@ -76,7 +76,7 @@ function Article() {
           if (b.type === "image")
             return (
               <figure key={i} className="-mx-5 my-14 md:-mx-24">
-                <img src={img(b.image)} alt="" loading="lazy" className="w-full bg-secondary object-cover" />
+                <img src={img(b.image)} alt={`${post.title} — photograph`} loading="lazy" className="w-full bg-secondary object-cover" />
               </figure>
             );
           return <p key={i}>{b.text}</p>;

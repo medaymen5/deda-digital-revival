@@ -37,7 +37,7 @@ export function HeroSlideshow() {
         >
           <img
             src={img(s.key)}
-            alt={i === 0 ? "Maison DEDA — ivory corset top and pleated trousers" : ""}
+            alt={i === 0 ? "Maison DEDA — ivory corset top and pleated trousers" : `Maison DEDA — ${s.caption}`}
             loading={i === 0 ? "eager" : "lazy"}
             fetchPriority={i === 0 ? "high" : "low"}
             width={1600}
