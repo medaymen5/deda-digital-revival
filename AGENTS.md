@@ -15,6 +15,6 @@
 - Keep the homepage in the final brief’s section order; retain DEDA’s existing photography and typography.
 - Newsletter submissions use a validated server function, private Cloud tables and atomic rate limits; never expose subscriber rows to anonymous readers.
 - Use `pageHead` for content page metadata; keep individual article metadata in its route.
-- Embed only a verified DEDA Fillout URL; when unavailable, show honest direct contact rather than a fake submission form.
+- Bridal enquiry: embed only a verified DEDA Fillout URL (`SITE.bridalFormUrl`). Until it is set, the Bridal page uses the native DEDA Bridal Enquiry form (brief section 4.2 fields), saved server-side to the private `bridal_enquiries` Cloud table.
 - Do not publish sales policies, bridal timings, budgets or selected-creation claims without approved business information.
 - Launch catalogue (brief sections 7–8): `CATALOGUE_LIVE` in `src/lib/launch.ts` switches Collections from the pre-launch page to the catalogue and activates product pages, bag and policy pages. While false, they are reachable only with `?preview=<PREVIEW_KEY>` and are noindexed. Product launch details live in `src/content/catalogue.ts`, policy text in `src/content/policies.ts`; `TBC` values show as drafts in preview and are hidden after launch.

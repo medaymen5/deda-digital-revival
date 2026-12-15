@@ -14,6 +14,61 @@ export type Database = {
   }
   public: {
     Tables: {
+      bridal_enquiries: {
+        Row: {
+          budget: string | null
+          consent: boolean
+          created_at: string
+          creation_idea: string | null
+          date_not_confirmed: boolean
+          email: string
+          full_name: string
+          heard_from: string | null
+          id: string
+          looking_for: string[]
+          phone: string | null
+          status: string
+          wedding_date: string | null
+          wedding_location: string
+          wedding_period: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          budget?: string | null
+          consent?: boolean
+          created_at?: string
+          creation_idea?: string | null
+          date_not_confirmed?: boolean
+          email: string
+          full_name: string
+          heard_from?: string | null
+          id?: string
+          looking_for: string[]
+          phone?: string | null
+          status?: string
+          wedding_date?: string | null
+          wedding_location: string
+          wedding_period?: string | null
+        }
+        Update: {
+          budget?: string | null
+          consent?: boolean
+          created_at?: string
+          creation_idea?: string | null
+          date_not_confirmed?: boolean
+          email?: string
+          full_name?: string
+          heard_from?: string | null
+          id?: string
+          looking_for?: string[]
+          phone?: string | null
+          status?: string
+          wedding_date?: string | null
+          wedding_location?: string
+          wedding_period?: string | null
+        }
+        Relationships: []
+      }
       contact_messages: {
         Row: {
           company: string | null
