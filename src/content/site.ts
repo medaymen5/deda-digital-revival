@@ -9,6 +9,9 @@ export const SITE = {
   launch: "May 2027",
   // Set only to DEDA's verified public Fillout form URL.
   bridalFormUrl: "",
+  // YouTube, Vimeo or Instagram links supplied by DEDA. Each video block stays hidden while its link is empty.
+  heritageVideoUrl: "",
+  savoirFaireVideoUrl: "", // Barmakli savoir-faire film
 } as const;
 
 export const NAV = [

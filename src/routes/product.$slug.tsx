@@ -39,7 +39,7 @@ export const Route = createFileRoute("/product/$slug")({
     <div className="flex min-h-[70vh] flex-col items-center justify-center gap-6 px-5 pt-32 text-center">
       <h1 className="display text-5xl">This piece is no longer available</h1>
       <Button variant="line" size="lg" asChild>
-        <Link to="/shop">Back to the shop</Link>
+        <Link to="/collections">Discover the collection</Link>
       </Button>
     </div>
   ),

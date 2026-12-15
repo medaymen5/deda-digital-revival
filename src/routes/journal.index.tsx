@@ -3,24 +3,22 @@ import { useState } from "react";
 
 import { JournalCard } from "@/components/site/JournalCard";
 import { PageIntro } from "@/components/site/PageIntro";
-import { articles } from "@/content/journal";
+import { articles, JOURNAL_CATEGORIES } from "@/content/journal";
+import { pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/journal/")({
-  head: () => ({
-    meta: [
-      { title: "Journal — Maison DEDA" },
-      { name: "description", content: "Articles from Maison DEDA: artisan portraits, collaborations and the ethics behind every handmade piece." },
-      { property: "og:title", content: "Journal — Maison DEDA" },
-      { property: "og:description", content: "Artisan portraits, collaborations and ethics from DEDA's Tunisian atelier." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "Journal",
+      "Stories from Maison DEDA: people and artisans, Tunisian heritage and culture, and life behind the Maison.",
+      "journal-ecole-elegance-1",
+    ),
   component: Journal,
 });
 
-const categories = Array.from(new Set(articles.map((p) => p.category)));
+// Brief order; a category appears only once it has at least one article.
+const categories = JOURNAL_CATEGORIES.filter((c) => articles.some((p) => p.category === c));
 const FILTERS = ["All", ...categories] as const;
 
 function Journal() {
@@ -31,10 +29,10 @@ function Journal() {
   return (
     <>
       <PageIntro eyebrow="Articles" title="Journal">
-        <p>Stories from the atelier: the artisans, collaborations and values behind Maison DEDA.</p>
+        <p>People and artisans, heritage and culture, and stories from behind the Maison.</p>
       </PageIntro>
       <section className="mx-auto max-w-[1600px] px-5 md:px-10">
-        <div className="flex gap-8 border-y border-border py-5" role="group" aria-label="Filter articles">
+        <div className="flex flex-wrap gap-x-8 gap-y-3 border-y border-border py-5" role="group" aria-label="Filter articles">
           {FILTERS.map((f) => (
             <button
               key={f}

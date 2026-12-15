@@ -2,25 +2,20 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PageIntro } from "@/components/site/PageIntro";
 import { Button } from "@/components/ui/button";
+import { VideoEmbed } from "@/components/site/VideoEmbed";
 import { getPost } from "@/content/journal";
+import { PROCESS_INTRO, PROCESS_STEPS } from "@/content/process";
+import { SITE } from "@/content/site";
 import { img } from "@/lib/images";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/artisans")({
-  head: () => ({
-    meta: [
-      { title: "Artisans — Maison DEDA" },
-      {
-        name: "description",
-        content:
-          "Meet the Tunisian artisans behind DEDA: embroiderer Fatma Hergli, couturière Nabila Hamhoum, and our partnership with École Élégance in Kélibia.",
-      },
-      { property: "og:title", content: "The Artisans of Maison DEDA" },
-      {
-        property: "og:description",
-        content: "The hands, memories and decades of savoir-faire behind every DEDA piece.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "Artisans & Savoir-faire",
+      "Meet the Tunisian artisans behind Maison DEDA, embroiderer Fatma Hergli and couturière Nabila Hamhoum, and discover how every DEDA piece is made by hand.",
+      "journal-nabila-hamhoum-cover",
+    ),
   component: Artisans,
 });
 
@@ -44,7 +39,7 @@ function Artisans() {
 
   return (
     <>
-      <PageIntro eyebrow="The hands behind DEDA" title="Artisans">
+      <PageIntro eyebrow="The Maison · The hands behind DEDA" title="Artisans & Savoir-faire">
         <p>
           Our artisans are the heart of every creation. Their decades of expertise and devotion shape the Maison's
           identity.
@@ -110,6 +105,50 @@ function Artisans() {
           </div>
         </section>
       )}
+
+      <section id="savoir-faire" aria-label="Savoir-faire" className="mx-auto max-w-[1600px] scroll-mt-36 px-5 pt-28 md:px-10 md:pt-40">
+        <div className="max-w-3xl">
+          <p className="eyebrow text-muted-foreground">Savoir-faire</p>
+          <h2 className="display mt-6 text-5xl md:text-7xl">The making of a DEDA piece</h2>
+          <p className="prose-deda mt-8 text-lg">{PROCESS_INTRO}</p>
+        </div>
+        <ol className="mt-16">
+          {PROCESS_STEPS.map((step, i) => (
+            <li key={step.title} className="grid gap-8 border-t border-border py-16 md:grid-cols-12 md:py-24">
+              <div className="md:col-span-1">
+                <span className="display text-5xl text-muted-foreground">0{i + 1}</span>
+              </div>
+              <div className="md:col-span-4">
+                <h3 className="display text-4xl leading-tight md:text-5xl">{step.title}</h3>
+                <p className="prose-deda mt-6">{step.text}</p>
+              </div>
+              {step.image ? (
+                <div className="img-zoom bg-secondary md:col-span-6 md:col-start-7">
+                  <img src={img(step.image)} alt={step.title} loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                </div>
+              ) : (
+                <div className="flex items-center md:col-span-6 md:col-start-7">
+                  <p className="display text-3xl italic leading-snug text-muted-foreground md:text-4xl">
+                    The harmony between modernity and tradition.
+                  </p>
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+        {SITE.savoirFaireVideoUrl && (
+          <div className="border-t border-border pt-16">
+            <p className="eyebrow text-muted-foreground">Film</p>
+            <h3 className="display mt-6 mb-10 text-4xl md:text-5xl">Savoir-faire, in motion</h3>
+            <VideoEmbed url={SITE.savoirFaireVideoUrl} title="Maison DEDA savoir-faire film" />
+          </div>
+        )}
+        <div className="flex justify-center pt-10">
+          <Button variant="ink" size="lg" asChild>
+            <Link to="/collections">Discover the First Collection</Link>
+          </Button>
+        </div>
+      </section>
     </>
   );
 }

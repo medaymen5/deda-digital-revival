@@ -1,13 +1,15 @@
 // Journal articles migrated from deda.tn. legacyUrl keeps the old address for redirects.
 export type JournalBlock = { type: "paragraph" | "heading"; text: string } | { type: "image"; image: string };
-export type JournalCategory = "Heritage" | "Artisans" | "Ethics";
+// Journal sections from the final brief. Filters only show categories that have articles.
+export type JournalCategory = "People & Artisans" | "Heritage & Culture" | "Behind the Maison" | "Collections & Exhibitions";
+export const JOURNAL_CATEGORIES: JournalCategory[] = ["People & Artisans", "Heritage & Culture", "Behind the Maison", "Collections & Exhibitions"];
 export type JournalPost = { slug: string; title: string; date: string; category: JournalCategory; cover: string | null; excerpt: string; blocks: JournalBlock[]; legacyUrl: string };
 export const journal: JournalPost[] = [
   {
     "slug": "reclaiming-craft-ecole-elegance",
     "title": "Reclaiming Craft: Inside DEDA’s Collaboration with École Élégance",
     "date": "2026-04-18",
-    "category": "Artisans",
+    "category": "People & Artisans",
     "cover": "journal-ecole-elegance-1",
     "excerpt": "At the core of DEDA’s ethos lies a profound belief in the power of artisanal craft—an art form that weaves human skill, creativity, and heritage into every stitch. Today, we proudly announce a transformative collaboratio",
     "blocks": [
@@ -74,7 +76,7 @@ export const journal: JournalPost[] = [
     "slug": "ethics-of-deda",
     "title": "Local Sourcing, Environmental Respect, and Community Support: The Ethics of DEDA",
     "date": "2026-03-09",
-    "category": "Ethics",
+    "category": "Behind the Maison",
     "cover": "journal-ethics-of-deda-1",
     "excerpt": "At DEDA, every creation begins with a conscious choice. Beyond aesthetics and craftsmanship, our work is guided by a commitment to responsible sourcing, environmental respect, and support for local communities. These val",
     "blocks": [
@@ -169,7 +171,7 @@ export const journal: JournalPost[] = [
     "slug": "fatma-hergli",
     "title": "Fatma Hergli, Embroidery Artisan",
     "date": "2025-12-15",
-    "category": "Artisans",
+    "category": "People & Artisans",
     "cover": "journal-fatma-hergli-cover",
     "excerpt": "I went to school in 1985 to learn sewing and embroidery. I studied for three years in Hammamet, where embroidery is part of our traditions and daily life. From the beginning, embroidery stayed with me more than sewing. I",
     "blocks": [
@@ -192,7 +194,7 @@ export const journal: JournalPost[] = [
     "slug": "nabila-hamhoum",
     "title": "Nabila Hamhoum, Sewing and Couture Artisan",
     "date": "2025-12-05",
-    "category": "Artisans",
+    "category": "People & Artisans",
     "cover": "journal-nabila-hamhoum-cover",
     "excerpt": "I am 52 years old. I am married, and I have three children. I studied sewing and couture for six years. I loved this work from the start, and that love has only grown with time.",
     "blocks": [
@@ -215,7 +217,7 @@ export const journal: JournalPost[] = [
     "slug": "les-costumes-traditionnels-feminins-de-tunisie",
     "title": "Les Costumes Traditionnels Féminins de Tunisie",
     "date": "2025-11-27",
-    "category": "Heritage",
+    "category": "Heritage & Culture",
     "cover": "journal-costumes-traditionnels-cover",
     "excerpt": "A key reference book that explores the richness and diversity of Tunisian women’s dress across regions and traditions. Through historical research and visual documentation, the book highlights how garments embody identit",
     "blocks": [
