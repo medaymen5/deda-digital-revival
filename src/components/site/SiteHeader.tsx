@@ -1,100 +1,45 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 import { useEffect, useState } from "react";
-
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { NAV, SITE } from "@/content/site";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { NAV, MAISON_NAV, SITE } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const overHero = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => { setHydrated(true); const onScroll = () => setScrolled(window.scrollY > 40); onScroll(); window.addEventListener("scroll", onScroll, { passive: true }); return () => window.removeEventListener("scroll", onScroll); }, []);
   useEffect(() => setMenuOpen(false), [pathname]);
-
-  const transparent = overHero && !scrolled;
-
-  return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-all duration-700",
-        transparent
-          ? "bg-transparent text-paper"
-          : "border-b border-border bg-background/92 text-foreground backdrop-blur-md",
-      )}
-    >
-      <div className="mx-auto grid max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-5 pt-5 pb-3 md:px-10">
-        <div className="flex items-center gap-4">
-          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-            <SheetTrigger
-              className="-ml-2 p-2 lg:hidden"
-              aria-label="Open menu"
-            >
-              <Menu className="h-5 w-5" strokeWidth={1.25} />
-            </SheetTrigger>
-            <SheetContent side="left" className="flex w-[86vw] flex-col bg-background px-8 pt-16">
-              <SheetTitle className="logo-mark text-2xl">DEDA</SheetTitle>
-              <nav className="mt-10 flex flex-col gap-6" aria-label="Mobile">
-                {NAV.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    className="display text-3xl"
-                    activeOptions={{ exact: item.to === "/" }}
-                    activeProps={{ className: "italic" }}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </nav>
-              <div className="mt-auto pb-8">
-                <a href={SITE.instagram} target="_blank" rel="noreferrer" className="eyebrow">
-                  Instagram {SITE.instagramHandle}
-                </a>
-              </div>
-            </SheetContent>
-          </Sheet>
-        </div>
-
-        <Link to="/" aria-label="DEDA — home" className="logo-mark text-[1.9rem] leading-none md:text-[2.6rem]">
-          DEDA
-        </Link>
-
-        <div className="flex items-center justify-end gap-1">
-          <Link to="/bridal" className="eyebrow link-underline hidden md:inline">
-            Book a fitting
-          </Link>
-        </div>
-      </div>
-
-      <nav
-        aria-label="Main"
-        className={cn(
-          "hidden justify-center gap-10 overflow-hidden transition-all duration-700 lg:flex",
-          scrolled && !overHero ? "max-h-0 pb-0 opacity-0" : "max-h-12 pb-4 opacity-100",
-          overHero && scrolled && "max-h-0 pb-0 opacity-0",
-        )}
-      >
-        {NAV.map((item) => (
-          <Link
-            key={item.to}
-            to={item.to}
-            className="eyebrow link-underline"
-            activeOptions={{ exact: item.to === "/" }}
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-    </header>
-  );
+  const transparent = pathname === "/" && !scrolled;
+  return <header className={cn("fixed inset-x-0 top-0 z-40 transition-colors duration-500", transparent ? "bg-transparent text-paper" : "border-b border-border bg-background/95 text-foreground backdrop-blur-md")}>
+    <div className="mx-auto grid max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-5 py-5 md:px-10">
+      <div><Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+        <SheetTrigger className="-ml-2 p-2 lg:hidden" aria-label="Open menu" disabled={!hydrated}><Menu className="h-5 w-5" strokeWidth={1.25} /></SheetTrigger>
+        <SheetContent side="left" className="flex w-[90vw] flex-col overflow-y-auto bg-background px-6 pt-12">
+          <SheetTitle className="logo-mark text-2xl">DEDA</SheetTitle>
+          <nav className="mt-8 flex flex-col gap-6" aria-label="Mobile">
+            {NAV.map((item) => <div key={item.to}>
+              <Link to={item.to} onClick={() => setMenuOpen(false)} className="eyebrow text-base">{item.label}</Link>
+              {item.to === "/maison" && <div className="mt-4 flex flex-col gap-3 border-l border-border pl-4">{MAISON_NAV.map((sub) => <Link key={sub.to} to={sub.to} onClick={() => setMenuOpen(false)} className="font-serif text-lg text-muted-foreground">{sub.label}</Link>)}</div>}
+            </div>)}
+          </nav>
+          <a href={`mailto:${SITE.email}`} className="mt-8 break-all font-serif">{SITE.email}</a>
+          <a href={SITE.instagram} target="_blank" rel="noreferrer" className="eyebrow mb-8">{SITE.instagramHandle}</a>
+        </SheetContent>
+      </Sheet></div>
+      <Link to="/" aria-label="DEDA — home" className="logo-mark text-[1.9rem] leading-none md:text-[2.6rem]">DEDA</Link>
+      <span className="eyebrow hidden text-right text-[10px] sm:block">Couture · Tunisia</span>
+    </div>
+    <nav aria-label="Main" className="hidden items-center justify-center gap-10 pb-5 lg:flex">
+      {NAV.map((item) => item.to === "/maison" ? <div key={item.to} className="flex items-center gap-1">
+        <Link to={item.to} className="eyebrow link-underline">{item.label}</Link>
+        <DropdownMenu><DropdownMenuTrigger aria-label="Explore the Maison" disabled={!hydrated} className="p-1"><ChevronDown className="h-3 w-3" /></DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="min-w-64 rounded-none bg-background p-3">{MAISON_NAV.map((sub) => <DropdownMenuItem key={sub.to} asChild className="rounded-none px-3 py-3 font-serif text-base"><Link to={sub.to}>{sub.label}</Link></DropdownMenuItem>)}</DropdownMenuContent>
+        </DropdownMenu>
+      </div> : <Link key={item.to} to={item.to} className="eyebrow link-underline">{item.label}</Link>)}
+    </nav>
+  </header>;
 }

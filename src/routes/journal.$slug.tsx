@@ -23,6 +23,8 @@ export const Route = createFileRoute("/journal/$slug")({
         { property: "og:title", content: post.title },
         { property: "og:description", content: desc },
         { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(post.cover ? [{ property: "og:image", content: img(post.cover) }, { name: "twitter:image", content: img(post.cover) }] : []),
         { property: "article:published_time", content: post.date },
       ],
     };
@@ -32,7 +34,7 @@ export const Route = createFileRoute("/journal/$slug")({
     <div className="flex min-h-[70vh] flex-col items-center justify-center gap-6 px-5 pt-32 text-center">
       <h1 className="display text-5xl">Article not found</h1>
       <Button variant="line" size="lg" asChild>
-        <Link to="/heritage">Back to the journal</Link>
+        <Link to="/journal">Back to the journal</Link>
       </Button>
     </div>
   ),
@@ -46,7 +48,7 @@ function Article() {
     <article>
       <header className="mx-auto max-w-4xl px-5 pt-40 text-center md:pt-52">
         <div className="flex items-center justify-center gap-4 text-muted-foreground">
-          <Link to="/heritage" className="eyebrow link-underline">
+          <Link to="/journal" className="eyebrow link-underline">
             {post.category}
           </Link>
           <span className="h-px w-6 bg-border" />
@@ -84,7 +86,7 @@ function Article() {
       <section className="mx-auto mt-32 max-w-[1600px] px-5 md:px-10">
         <div className="flex items-end justify-between border-t border-border pt-10">
           <h2 className="display text-4xl md:text-5xl">Continue reading</h2>
-          <Link to="/heritage" className="eyebrow link-underline">
+          <Link to="/journal" className="eyebrow link-underline">
             All articles
           </Link>
         </div>

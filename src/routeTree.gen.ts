@@ -13,8 +13,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as ArtisansRouteImport } from './routes/artisans'
 import { Route as BridalRouteImport } from './routes/bridal'
+import { Route as CollectionsRouteImport } from './routes/collections'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EthicsRouteImport } from './routes/ethics'
 import { Route as HeritageRouteImport } from './routes/heritage'
+import { Route as MaisonRouteImport } from './routes/maison'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as StoryRouteImport } from './routes/story'
@@ -42,6 +46,16 @@ const BridalRoute = BridalRouteImport.update({
   path: '/bridal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollectionsRoute = CollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EthicsRoute = EthicsRouteImport.update({
   id: '/ethics',
   path: '/ethics',
@@ -50,6 +64,16 @@ const EthicsRoute = EthicsRouteImport.update({
 const HeritageRoute = HeritageRouteImport.update({
   id: '/heritage',
   path: '/heritage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaisonRoute = MaisonRouteImport.update({
+  id: '/maison',
+  path: '/maison',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProcessRoute = ProcessRouteImport.update({
@@ -88,8 +112,12 @@ export interface FileRoutesByFullPath {
   '/about-us': typeof AboutUsRoute
   '/artisans': typeof ArtisansRoute
   '/bridal': typeof BridalRoute
+  '/collections': typeof CollectionsRoute
+  '/contact': typeof ContactRoute
   '/ethics': typeof EthicsRoute
   '/heritage': typeof HeritageRoute
+  '/maison': typeof MaisonRoute
+  '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
@@ -102,8 +130,12 @@ export interface FileRoutesByTo {
   '/about-us': typeof AboutUsRoute
   '/artisans': typeof ArtisansRoute
   '/bridal': typeof BridalRoute
+  '/collections': typeof CollectionsRoute
+  '/contact': typeof ContactRoute
   '/ethics': typeof EthicsRoute
   '/heritage': typeof HeritageRoute
+  '/maison': typeof MaisonRoute
+  '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
@@ -117,8 +149,12 @@ export interface FileRoutesById {
   '/about-us': typeof AboutUsRoute
   '/artisans': typeof ArtisansRoute
   '/bridal': typeof BridalRoute
+  '/collections': typeof CollectionsRoute
+  '/contact': typeof ContactRoute
   '/ethics': typeof EthicsRoute
   '/heritage': typeof HeritageRoute
+  '/maison': typeof MaisonRoute
+  '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
@@ -133,8 +169,12 @@ export interface FileRouteTypes {
     | '/about-us'
     | '/artisans'
     | '/bridal'
+    | '/collections'
+    | '/contact'
     | '/ethics'
     | '/heritage'
+    | '/maison'
+    | '/privacy'
     | '/process'
     | '/shop'
     | '/story'
@@ -147,8 +187,12 @@ export interface FileRouteTypes {
     | '/about-us'
     | '/artisans'
     | '/bridal'
+    | '/collections'
+    | '/contact'
     | '/ethics'
     | '/heritage'
+    | '/maison'
+    | '/privacy'
     | '/process'
     | '/shop'
     | '/story'
@@ -161,8 +205,12 @@ export interface FileRouteTypes {
     | '/about-us'
     | '/artisans'
     | '/bridal'
+    | '/collections'
+    | '/contact'
     | '/ethics'
     | '/heritage'
+    | '/maison'
+    | '/privacy'
     | '/process'
     | '/shop'
     | '/story'
@@ -176,8 +224,12 @@ export interface RootRouteChildren {
   AboutUsRoute: typeof AboutUsRoute
   ArtisansRoute: typeof ArtisansRoute
   BridalRoute: typeof BridalRoute
+  CollectionsRoute: typeof CollectionsRoute
+  ContactRoute: typeof ContactRoute
   EthicsRoute: typeof EthicsRoute
   HeritageRoute: typeof HeritageRoute
+  MaisonRoute: typeof MaisonRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProcessRoute: typeof ProcessRoute
   ShopRoute: typeof ShopRoute
   StoryRoute: typeof StoryRoute
@@ -216,6 +268,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BridalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/collections': {
+      id: '/collections'
+      path: '/collections'
+      fullPath: '/collections'
+      preLoaderRoute: typeof CollectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ethics': {
       id: '/ethics'
       path: '/ethics'
@@ -228,6 +294,20 @@ declare module '@tanstack/react-router' {
       path: '/heritage'
       fullPath: '/heritage'
       preLoaderRoute: typeof HeritageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maison': {
+      id: '/maison'
+      path: '/maison'
+      fullPath: '/maison'
+      preLoaderRoute: typeof MaisonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/process': {
@@ -280,8 +360,12 @@ const rootRouteChildren: RootRouteChildren = {
   AboutUsRoute: AboutUsRoute,
   ArtisansRoute: ArtisansRoute,
   BridalRoute: BridalRoute,
+  CollectionsRoute: CollectionsRoute,
+  ContactRoute: ContactRoute,
   EthicsRoute: EthicsRoute,
   HeritageRoute: HeritageRoute,
+  MaisonRoute: MaisonRoute,
+  PrivacyRoute: PrivacyRoute,
   ProcessRoute: ProcessRoute,
   ShopRoute: ShopRoute,
   StoryRoute: StoryRoute,

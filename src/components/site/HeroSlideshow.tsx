@@ -7,18 +7,22 @@ import { cn } from "@/lib/utils";
 
 const SLIDES = [
   { key: "hero-1", position: "50% 30%", caption: "The ivory set" },
-  { key: "home-editorial", position: "50% 25%", caption: "Collection 2026" },
+  { key: "home-editorial", position: "50% 25%", caption: "Maison DEDA" },
   { key: "hero-2", position: "50% 30%", caption: "The Signature Veste" },
   { key: "product-the-motif-shirt-4", position: "50% 35%", caption: "The Motif Shirt" },
 ];
 
 export function HeroSlideshow() {
   const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => { setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
 
   useEffect(() => {
+    if (!playing) return;
     const id = window.setInterval(() => setIndex((i) => (i + 1) % SLIDES.length), 6500);
     return () => window.clearInterval(id);
-  }, []);
+  }, [playing]);
 
   return (
     <section className="relative h-[100svh] min-h-[640px] overflow-hidden bg-ink text-paper" aria-label="Featured looks">
@@ -35,7 +39,9 @@ export function HeroSlideshow() {
             src={img(s.key)}
             alt={i === 0 ? "Maison DEDA — ivory corset top and pleated trousers" : ""}
             loading={i === 0 ? "eager" : "lazy"}
-            fetchPriority={i === 0 ? "high" : "auto"}
+            fetchPriority={i === 0 ? "high" : "low"}
+            width={1600}
+            height={2000}
             className={cn("h-full w-full object-cover", i === index && "animate-slow-zoom")}
             style={{ objectPosition: s.position }}
           />
@@ -53,21 +59,22 @@ export function HeroSlideshow() {
           </h1>
           <div className="mt-9 flex animate-fade-up flex-wrap gap-3 [animation-delay:300ms]">
             <Button variant="veil" size="lg" asChild>
-              <Link to="/shop">Shop now</Link>
+              <Link to="/maison">Discover the Maison</Link>
             </Button>
             <Button variant="veil-outline" size="lg" asChild>
-              <Link to="/story">Our story</Link>
+              <Link to="/collections">Discover the First Collection</Link>
             </Button>
           </div>
         </div>
 
         <div className="flex items-center gap-5">
           <span className="eyebrow text-paper/80">{SLIDES[index]?.caption}</span>
+          <button type="button" onClick={() => setPlaying((p) => !p)} className="eyebrow border border-paper/40 px-3 py-2">{playing ? "Pause slideshow" : "Play slideshow"}</button>
           <div className="flex gap-2">
             {SLIDES.map((s, i) => (
               <button
                 key={s.key}
-                onClick={() => setIndex(i)}
+                onClick={() => { setIndex(i); setPlaying(false); }}
                 aria-label={`Show slide ${i + 1}`}
                 className="group cursor-pointer py-3"
               >

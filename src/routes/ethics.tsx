@@ -1,24 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PageIntro } from "@/components/site/PageIntro";
+import { pageHead } from "@/lib/seo";
 import { img } from "@/lib/images";
 
 export const Route = createFileRoute("/ethics")({
-  head: () => ({
-    meta: [
-      { title: "Ethics — Fair Trade & Slow Fashion at Maison DEDA" },
-      {
-        name: "description",
-        content:
-          "Fair pay and dignified work for artisans, slow fashion with natural fabrics, and preserving Tunisian heritage: the ethics of Maison DEDA.",
-      },
-      { property: "og:title", content: "Ethics — Maison DEDA" },
-      {
-        property: "og:description",
-        content: "Luxury must coexist with integrity. True beauty begins with fairness.",
-      },
-    ],
-  }),
+  head: () => pageHead("Our Commitments", "Maison DEDA’s commitments: ethical work and fair trade, slow fashion and environmental respect, and Tunisian cultural heritage.", "journal-ethics-of-deda-2"),
   component: Ethics,
 });
 
@@ -43,7 +30,7 @@ const PILLARS = [
 function Ethics() {
   return (
     <>
-      <PageIntro eyebrow="Our values" title="Ethics">
+      <PageIntro eyebrow="Our values" title="Our Commitments">
         <p>
           At Maison DEDA, we honor Tunisia's ancestral savoir faire, preserving techniques passed down through
           generations while elevating them to meet the highest standards of international couture.
