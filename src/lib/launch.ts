@@ -19,11 +19,14 @@ export function isCatalogueVisible(search: unknown): boolean {
   return typeof search === "object" && search !== null && (search as Record<string, unknown>)["preview"] === PREVIEW_KEY;
 }
 
-export type PreviewSearch = { preview?: string };
+export type PreviewSearch = { preview?: string; category?: string };
 
 /** validateSearch for routes reachable from the draft preview. */
 export function validatePreviewSearch(s: Record<string, unknown>): PreviewSearch {
-  return typeof s["preview"] === "string" ? { preview: s["preview"] } : {};
+  const out: PreviewSearch = {};
+  if (typeof s["preview"] === "string") out.preview = s["preview"];
+  if (typeof s["category"] === "string") out.category = s["category"];
+  return out;
 }
 
 /** Search params to carry on internal links so a reviewer stays inside the draft preview. */

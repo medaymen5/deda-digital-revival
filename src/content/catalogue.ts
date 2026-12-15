@@ -65,3 +65,12 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
 
 export const getDetails = (slug: string): ProductDetails =>
   PRODUCT_DETAILS[slug] ?? draft(SEFSARI, "Tops & Shirts");
+
+/**
+ * Categories worth offering as filters for a collection: only those with products,
+ * and none at all for a small collection (brief, section 3.1). Used by the page and the menu.
+ */
+export function filterCategories(slugs: string[]): Category[] {
+  const cats = CATEGORIES.filter((c) => slugs.some((s) => getDetails(s).category === c));
+  return cats.length > 1 && slugs.length > 6 ? cats : [];
+}

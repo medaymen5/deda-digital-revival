@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DraftNote, PreviewBanner } from "@/components/site/DraftNote";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
 import { PageIntro } from "@/components/site/PageIntro";
 import { ProductCard } from "@/components/site/ProductCard";
-import { CATEGORIES, COLLECTION_INFO, getDetails, isTbc } from "@/content/catalogue";
+import { COLLECTION_INFO, filterCategories, getDetails, isTbc } from "@/content/catalogue";
 import { products } from "@/content/products";
 import { SITE } from "@/content/site";
 import { img } from "@/lib/images";
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/collections")({
 
 function Collections() {
   const search = Route.useSearch();
-  return isCatalogueVisible(search) ? <Catalogue /> : <PreLaunch />;
+  return isCatalogueVisible(search) ? <Catalogue category={search.category} /> : <PreLaunch />;
 }
 
 /** Pre-launch (now to April 2027): First Collection introduction, no products (section 3.1). */
@@ -52,15 +52,17 @@ function PreLaunch() {
 }
 
 /** Launch (May 2027): collection catalogue with category filters (sections 3.1 and 7). */
-function Catalogue() {
+function Catalogue({ category: fromMenu }: { category?: string | undefined }) {
   const collections = Array.from(new Set(products.map((p) => getDetails(p.slug).collection)));
   const [collection, setCollection] = useState(collections[0] ?? SITE.collection);
-  const [category, setCategory] = useState<string>("All");
+  const [category, setCategory] = useState<string>(fromMenu ?? "All");
+  // Follow the menu's category links (Collections dropdown).
+  useEffect(() => setCategory(fromMenu ?? "All"), [fromMenu]);
 
   const inCollection = products.filter((p) => getDetails(p.slug).collection === collection);
   // Only categories represented by actual products; no filters at all for a small collection.
-  const categories = CATEGORIES.filter((c) => inCollection.some((p) => getDetails(p.slug).category === c));
-  const showFilters = categories.length > 1 && inCollection.length > 6;
+  const categories = filterCategories(inCollection.map((p) => p.slug));
+  const showFilters = categories.length > 0;
   const list = category === "All" ? inCollection : inCollection.filter((p) => getDetails(p.slug).category === category);
   const info = COLLECTION_INFO[collection];
 
