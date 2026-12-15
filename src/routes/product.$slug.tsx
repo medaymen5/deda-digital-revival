@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { ProductCard } from "@/components/site/ProductCard";
@@ -12,6 +12,7 @@ import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/product/$slug")({
+  beforeLoad: () => { throw redirect({ to: "/collections", statusCode: 302 }); },
   loader: ({ params }) => {
     const product = getProduct(params.slug);
     if (!product) throw notFound();

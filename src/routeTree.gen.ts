@@ -12,11 +12,17 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as ArtisansRouteImport } from './routes/artisans'
+import { Route as BridalRouteImport } from './routes/bridal'
+import { Route as CollectionsRouteImport } from './routes/collections'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EthicsRouteImport } from './routes/ethics'
 import { Route as HeritageRouteImport } from './routes/heritage'
+import { Route as MaisonRouteImport } from './routes/maison'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as StoryRouteImport } from './routes/story'
+import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 
@@ -35,6 +41,21 @@ const ArtisansRoute = ArtisansRouteImport.update({
   path: '/artisans',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BridalRoute = BridalRouteImport.update({
+  id: '/bridal',
+  path: '/bridal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsRoute = CollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EthicsRoute = EthicsRouteImport.update({
   id: '/ethics',
   path: '/ethics',
@@ -43,6 +64,16 @@ const EthicsRoute = EthicsRouteImport.update({
 const HeritageRoute = HeritageRouteImport.update({
   id: '/heritage',
   path: '/heritage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaisonRoute = MaisonRouteImport.update({
+  id: '/maison',
+  path: '/maison',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProcessRoute = ProcessRouteImport.update({
@@ -60,6 +91,11 @@ const StoryRoute = StoryRouteImport.update({
   path: '/story',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JournalIndexRoute = JournalIndexRouteImport.update({
+  id: '/journal/',
+  path: '/journal/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JournalSlugRoute = JournalSlugRouteImport.update({
   id: '/journal/$slug',
   path: '/journal/$slug',
@@ -75,38 +111,56 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/artisans': typeof ArtisansRoute
+  '/bridal': typeof BridalRoute
+  '/collections': typeof CollectionsRoute
+  '/contact': typeof ContactRoute
   '/ethics': typeof EthicsRoute
   '/heritage': typeof HeritageRoute
+  '/maison': typeof MaisonRoute
+  '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/journal/': typeof JournalIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/artisans': typeof ArtisansRoute
+  '/bridal': typeof BridalRoute
+  '/collections': typeof CollectionsRoute
+  '/contact': typeof ContactRoute
   '/ethics': typeof EthicsRoute
   '/heritage': typeof HeritageRoute
+  '/maison': typeof MaisonRoute
+  '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/journal': typeof JournalIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/artisans': typeof ArtisansRoute
+  '/bridal': typeof BridalRoute
+  '/collections': typeof CollectionsRoute
+  '/contact': typeof ContactRoute
   '/ethics': typeof EthicsRoute
   '/heritage': typeof HeritageRoute
+  '/maison': typeof MaisonRoute
+  '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/journal/': typeof JournalIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -114,50 +168,74 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/artisans'
+    | '/bridal'
+    | '/collections'
+    | '/contact'
     | '/ethics'
     | '/heritage'
+    | '/maison'
+    | '/privacy'
     | '/process'
     | '/shop'
     | '/story'
     | '/journal/$slug'
     | '/product/$slug'
+    | '/journal/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about-us'
     | '/artisans'
+    | '/bridal'
+    | '/collections'
+    | '/contact'
     | '/ethics'
     | '/heritage'
+    | '/maison'
+    | '/privacy'
     | '/process'
     | '/shop'
     | '/story'
     | '/journal/$slug'
     | '/product/$slug'
+    | '/journal'
   id:
     | '__root__'
     | '/'
     | '/about-us'
     | '/artisans'
+    | '/bridal'
+    | '/collections'
+    | '/contact'
     | '/ethics'
     | '/heritage'
+    | '/maison'
+    | '/privacy'
     | '/process'
     | '/shop'
     | '/story'
     | '/journal/$slug'
     | '/product/$slug'
+    | '/journal/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
   ArtisansRoute: typeof ArtisansRoute
+  BridalRoute: typeof BridalRoute
+  CollectionsRoute: typeof CollectionsRoute
+  ContactRoute: typeof ContactRoute
   EthicsRoute: typeof EthicsRoute
   HeritageRoute: typeof HeritageRoute
+  MaisonRoute: typeof MaisonRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProcessRoute: typeof ProcessRoute
   ShopRoute: typeof ShopRoute
   StoryRoute: typeof StoryRoute
   JournalSlugRoute: typeof JournalSlugRoute
   ProductSlugRoute: typeof ProductSlugRoute
+  JournalIndexRoute: typeof JournalIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -183,6 +261,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArtisansRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bridal': {
+      id: '/bridal'
+      path: '/bridal'
+      fullPath: '/bridal'
+      preLoaderRoute: typeof BridalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections': {
+      id: '/collections'
+      path: '/collections'
+      fullPath: '/collections'
+      preLoaderRoute: typeof CollectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ethics': {
       id: '/ethics'
       path: '/ethics'
@@ -195,6 +294,20 @@ declare module '@tanstack/react-router' {
       path: '/heritage'
       fullPath: '/heritage'
       preLoaderRoute: typeof HeritageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maison': {
+      id: '/maison'
+      path: '/maison'
+      fullPath: '/maison'
+      preLoaderRoute: typeof MaisonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/process': {
@@ -218,6 +331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journal/': {
+      id: '/journal/'
+      path: '/journal'
+      fullPath: '/journal/'
+      preLoaderRoute: typeof JournalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journal/$slug': {
       id: '/journal/$slug'
       path: '/journal/$slug'
@@ -239,13 +359,19 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
   ArtisansRoute: ArtisansRoute,
+  BridalRoute: BridalRoute,
+  CollectionsRoute: CollectionsRoute,
+  ContactRoute: ContactRoute,
   EthicsRoute: EthicsRoute,
   HeritageRoute: HeritageRoute,
+  MaisonRoute: MaisonRoute,
+  PrivacyRoute: PrivacyRoute,
   ProcessRoute: ProcessRoute,
   ShopRoute: ShopRoute,
   StoryRoute: StoryRoute,
   JournalSlugRoute: JournalSlugRoute,
   ProductSlugRoute: ProductSlugRoute,
+  JournalIndexRoute: JournalIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -12,7 +12,6 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { BagSheet } from "@/components/site/BagSheet";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
@@ -135,7 +134,6 @@ function RootComponent() {
           <Outlet />
         </main>
         <SiteFooter />
-        <BagSheet />
         <Toaster position="bottom-center" />
       </StoreProvider>
     </QueryClientProvider>

@@ -2,31 +2,18 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PageIntro } from "@/components/site/PageIntro";
 import { Button } from "@/components/ui/button";
+import { pageHead } from "@/lib/seo";
 import { img } from "@/lib/images";
 
 export const Route = createFileRoute("/story")({
-  head: () => ({
-    meta: [
-      { title: "Our Story — Maison DEDA" },
-      {
-        name: "description",
-        content:
-          "Born from a journey of inner alchemy, Maison DEDA is a living archive of emotions, heritage and rebirth, handmade in Tunisia.",
-      },
-      { property: "og:title", content: "Our Story — Maison DEDA" },
-      {
-        property: "og:description",
-        content: "DEDA, the timeless woman: muse and memory, and the bridge between the past and the possible.",
-      },
-    ],
-  }),
+  head: () => pageHead("Our Story", "Founded by Marwa Kouki, Maison DEDA brings together Tunisian craftsmanship, cultural heritage and a contemporary vision of couture.", "story-portrait"),
   component: Story,
 });
 
 function Story() {
   return (
     <>
-      <PageIntro eyebrow="Maison DEDA" title="Story">
+      <PageIntro eyebrow="Maison DEDA" title="Our Story">
         <p>
           Born from a journey of inner alchemy, <strong>Maison DEDA</strong> is a living archive of emotions,
           heritage, and rebirth. Each piece carries the vibration of a woman's transformation: from wounds into
@@ -50,6 +37,7 @@ function Story() {
           <p className="display !text-[2rem] leading-snug text-foreground md:!text-[2.6rem]">
             At its heart lives <em>DEDA</em>, the timeless woman, both muse and memory.
           </p>
+          <p className="mt-8">Founded by Marwa Kouki, DEDA was born from a desire to bring the richness of Tunisian craftsmanship to the world, while building something that honours the people and knowledge behind it.</p>
           <p className="mt-8">
             She is every artisan's mother, every daughter's dream, the guardian of a culture whispered through
             thread and fabric. Through her story, we tell the story of a country, one stitched with devotion,
@@ -88,7 +76,7 @@ function Story() {
 
           <div className="flex flex-wrap gap-3">
             <Button variant="ink" size="lg" asChild>
-              <Link to="/shop">Discover the collection</Link>
+              <Link to="/collections">Discover the collection</Link>
             </Button>
             <Button variant="line" size="lg" asChild>
               <Link to="/artisans">Meet the artisans</Link>

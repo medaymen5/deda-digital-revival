@@ -233,3 +233,8 @@ export const journal: JournalPost[] = [
 ];
 
 export const getPost = (slug: string) => journal.find((p) => p.slug === slug);
+
+// Heritage keeps the book review (and the film); every other post is a Journal article.
+export const HERITAGE_SLUGS = ["les-costumes-traditionnels-feminins-de-tunisie"];
+export const articles = journal.filter((p) => !HERITAGE_SLUGS.includes(p.slug));
+export const heritagePosts = journal.filter((p) => HERITAGE_SLUGS.includes(p.slug));
