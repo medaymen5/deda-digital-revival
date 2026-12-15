@@ -17,3 +17,4 @@
 - Use `pageHead` for content page metadata; keep individual article metadata in its route.
 - Embed only a verified DEDA Fillout URL; when unavailable, show honest direct contact rather than a fake submission form.
 - Do not publish sales policies, bridal timings, budgets or selected-creation claims without approved business information.
+- Launch catalogue (brief sections 7–8): `CATALOGUE_LIVE` in `src/lib/launch.ts` switches Collections from the pre-launch page to the catalogue and activates product pages, bag and policy pages. While false, they are reachable only with `?preview=<PREVIEW_KEY>` and are noindexed. Product launch details live in `src/content/catalogue.ts`, policy text in `src/content/policies.ts`; `TBC` values show as drafts in preview and are hidden after launch.

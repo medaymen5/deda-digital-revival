@@ -24,6 +24,7 @@ import { Route as ShopRouteImport } from './routes/shop'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
+import { Route as PoliciesPolicyRouteImport } from './routes/policies.$policy'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -101,6 +102,11 @@ const JournalSlugRoute = JournalSlugRouteImport.update({
   path: '/journal/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PoliciesPolicyRoute = PoliciesPolicyRouteImport.update({
+  id: '/policies/$policy',
+  path: '/policies/$policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductSlugRoute = ProductSlugRouteImport.update({
   id: '/product/$slug',
   path: '/product/$slug',
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
   '/journal/$slug': typeof JournalSlugRoute
+  '/policies/$policy': typeof PoliciesPolicyRoute
   '/product/$slug': typeof ProductSlugRoute
   '/journal/': typeof JournalIndexRoute
 }
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
   '/journal/$slug': typeof JournalSlugRoute
+  '/policies/$policy': typeof PoliciesPolicyRoute
   '/product/$slug': typeof ProductSlugRoute
   '/journal': typeof JournalIndexRoute
 }
@@ -159,6 +167,7 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/story': typeof StoryRoute
   '/journal/$slug': typeof JournalSlugRoute
+  '/policies/$policy': typeof PoliciesPolicyRoute
   '/product/$slug': typeof ProductSlugRoute
   '/journal/': typeof JournalIndexRoute
 }
@@ -179,6 +188,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/story'
     | '/journal/$slug'
+    | '/policies/$policy'
     | '/product/$slug'
     | '/journal/'
   fileRoutesByTo: FileRoutesByTo
@@ -197,6 +207,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/story'
     | '/journal/$slug'
+    | '/policies/$policy'
     | '/product/$slug'
     | '/journal'
   id:
@@ -215,6 +226,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/story'
     | '/journal/$slug'
+    | '/policies/$policy'
     | '/product/$slug'
     | '/journal/'
   fileRoutesById: FileRoutesById
@@ -234,6 +246,7 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   StoryRoute: typeof StoryRoute
   JournalSlugRoute: typeof JournalSlugRoute
+  PoliciesPolicyRoute: typeof PoliciesPolicyRoute
   ProductSlugRoute: typeof ProductSlugRoute
   JournalIndexRoute: typeof JournalIndexRoute
 }
@@ -345,6 +358,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JournalSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/policies/$policy': {
+      id: '/policies/$policy'
+      path: '/policies/$policy'
+      fullPath: '/policies/$policy'
+      preLoaderRoute: typeof PoliciesPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product/$slug': {
       id: '/product/$slug'
       path: '/product/$slug'
@@ -370,6 +390,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   StoryRoute: StoryRoute,
   JournalSlugRoute: JournalSlugRoute,
+  PoliciesPolicyRoute: PoliciesPolicyRoute,
   ProductSlugRoute: ProductSlugRoute,
   JournalIndexRoute: JournalIndexRoute,
 }

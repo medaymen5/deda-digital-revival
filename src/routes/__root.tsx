@@ -16,6 +16,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
+import { BagSheet } from "@/components/site/BagSheet";
 import { StoreProvider } from "@/lib/store";
 
 function NotFoundComponent() {
@@ -134,6 +135,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <SiteFooter />
+        <BagSheet />
         <Toaster position="bottom-center" />
       </StoreProvider>
     </QueryClientProvider>

@@ -8,10 +8,24 @@ import { getProduct } from "@/content/products";
 import { SITE } from "@/content/site";
 import { img } from "@/lib/images";
 import { formatPrice, unitPrice } from "@/lib/pricing";
+import { useCatalogue } from "@/lib/launch";
 import { useStore } from "@/lib/store";
 
 export function BagSheet() {
   const { bagOpen, setBagOpen, lines, setQty, remove, subtotal, currency, count } = useStore();
+  const { search } = useCatalogue();
+
+  const orderSummary = () =>
+    [
+      "Hello DEDA, I would like to order:",
+      ...lines.map((l) => {
+        const p = getProduct(l.slug);
+        return `• ${p?.name ?? l.slug} — size ${l.size} × ${l.qty}`;
+      }),
+      `Subtotal: ${formatPrice(subtotal, currency)}`,
+      "",
+      "Delivery country:",
+    ].join("\n");
 
   const requestOrder = async () => {
     const summary = [
@@ -47,7 +61,7 @@ export function BagSheet() {
               Each piece is handmade in limited quantities in our Tunisian atelier.
             </p>
             <Button variant="line" size="lg" asChild onClick={() => setBagOpen(false)}>
-              <Link to="/shop">Discover the collection</Link>
+              <Link to="/collections" search={search}>Discover the collection</Link>
             </Button>
           </div>
         ) : (
@@ -60,6 +74,7 @@ export function BagSheet() {
                   <li key={`${line.slug}-${line.size}`} className="flex gap-5 py-6">
                     <Link
                       to="/product/$slug"
+                      search={search}
                       params={{ slug: p.slug }}
                       onClick={() => setBagOpen(false)}
                       className="block w-24 shrink-0 bg-secondary"
@@ -110,9 +125,18 @@ export function BagSheet() {
               <p className="mt-3 text-sm text-muted-foreground">
                 Ships from {SITE.shipsFrom}. Shipping is confirmed with your order.
               </p>
-              <Button variant="ink" size="xl" className="mt-6 w-full" onClick={requestOrder}>
-                Request this order
+              {/* Until DEDA connects an online payment provider, orders are confirmed personally by the Maison. */}
+              <Button variant="ink" size="xl" className="mt-6 w-full" asChild>
+                <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Order request — Maison DEDA")}&body=${encodeURIComponent(orderSummary())}`}>
+                  Request this order by email
+                </a>
               </Button>
+              <Button variant="line" size="lg" className="mt-3 w-full" onClick={requestOrder}>
+                Or send it on Instagram
+              </Button>
+              <p className="mt-4 text-xs text-muted-foreground">
+                The Maison will confirm availability, shipping and payment with you before your order is placed.
+              </p>
             </div>
           </>
         )}
